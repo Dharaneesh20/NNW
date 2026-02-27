@@ -1,0 +1,344 @@
+/* ─────────────────────────────────────────────────────────────
+   AdPanel.css — Developer / Admin Panel styles
+   ───────────────────────────────────────────────────────────── */
+
+.adp-root {
+  min-height: 100vh;
+  padding: 2rem 1.5rem 4rem;
+  background: #0f1117;
+  color: #e2e8f0;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+.adp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #1e2130;
+}
+.adp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #a78bfa;
+}
+.adp-header-left h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+  color: #f1f5f9;
+}
+.adp-badge {
+  background: #7c3aed;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.adp-header-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+/* ── Grid layout ─────────────────────────────────────────── */
+.adp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+.adp-card {
+  background: #161b2e;
+  border: 1px solid #1e2744;
+  border-radius: 14px;
+  padding: 1.4rem;
+}
+.adp-card-wide {
+  grid-column: 1 / -1;
+}
+.adp-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #a78bfa;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.adp-desc {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin: -0.4rem 0 1rem;
+  line-height: 1.6;
+}
+
+/* ── Override bar ────────────────────────────────────────── */
+.adp-override-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 0.8rem;
+  gap: 1rem;
+}
+.adp-override-on  { background: rgba(124,58,237,0.18); border: 1px solid #7c3aed; color: #c4b5fd; }
+.adp-override-off { background: rgba(30,39,68,0.7);    border: 1px solid #334155; color: #94a3b8; }
+.adp-toggle {
+  background: none; border: none; cursor: pointer;
+  color: inherit; display: flex; align-items: center; flex-shrink: 0;
+  opacity: 0.9; transition: opacity 0.15s;
+}
+.adp-toggle:hover { opacity: 1; }
+
+/* ── Real GPS reference ──────────────────────────────────── */
+.adp-gps-ref {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  margin-bottom: 0.9rem;
+  color: #94a3b8;
+}
+.adp-gps-ref code { color: #7dd3fc; font-size: 0.78rem; }
+
+/* ── Inputs row ──────────────────────────────────────────── */
+.adp-inputs {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.adp-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 120px;
+}
+.adp-input-wide { flex: 2; min-width: 200px; }
+.adp-inputs label span {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.adp-inputs input {
+  background: #0d1120;
+  border: 1px solid #2a3352;
+  border-radius: 7px;
+  padding: 0.45rem 0.7rem;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.adp-inputs input:focus { border-color: #7c3aed; }
+.adp-inputs input::placeholder { color: #334155; }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.adp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.adp-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+.adp-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.adp-btn-primary   { background: #7c3aed; color: #fff; }
+.adp-btn-secondary { background: #1e2744; color: #c4b5fd; border: 1px solid #2d3a5e; }
+.adp-btn-danger    { background: #9f1239; color: #fecdd3; }
+
+.adp-btn-ghost {
+  background: none; border: none; cursor: pointer;
+  color: #94a3b8; display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.78rem; padding: 0.2rem 0.4rem; border-radius: 5px;
+  transition: background 0.15s;
+}
+.adp-btn-ghost:hover { background: #1e2744; color: #f1f5f9; }
+.adp-btn-sm { font-size: 0.75rem; }
+
+.adp-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.adp-msg {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+.adp-mt { margin-top: 0.75rem; }
+
+/* ── Presets ─────────────────────────────────────────────── */
+.adp-presets { margin-top: 0.25rem; }
+.adp-preset-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.adp-preset-chip {
+  background: #0d1120;
+  border: 1px solid #2a3352;
+  border-radius: 20px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.adp-preset-chip:hover {
+  background: #7c3aed22;
+  border-color: #7c3aed;
+  color: #c4b5fd;
+}
+
+/* ── Section head (inline title + button) ────────────────── */
+.adp-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.adp-section-head h2 { margin: 0; }
+
+/* ── Table ───────────────────────────────────────────────── */
+.adp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.adp-table td { padding: 0.4rem 0.2rem; vertical-align: middle; }
+.adp-table td:first-child { width: 40%; color: #64748b; }
+.adp-code { font-size: 0.78rem; color: #7dd3fc; font-family: monospace; }
+
+/* ── Status pills ─────────────────────────────────────────── */
+.adp-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.adp-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  background: #0d1120;
+  border: 1px solid #1e2744;
+}
+.adp-status-ok     { border-color: #16a34a44; background: #16a34a0d; color: #86efac; }
+.adp-status-error  { border-color: #dc262644; background: #dc26260d; color: #fca5a5; }
+.adp-status-loading{ color: #94a3b8; }
+.adp-status-idle   { color: #475569; }
+.adp-pill-label { font-weight: 600; flex: 1; }
+.adp-pill-detail { font-size: 0.74rem; color: inherit; opacity: 0.7; font-family: monospace; }
+
+/* ── Nav grid ────────────────────────────────────────────── */
+.adp-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.5rem;
+}
+.adp-nav-btn {
+  background: #0d1120;
+  border: 1px solid #2a3352;
+  border-radius: 8px;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.adp-nav-btn:hover {
+  background: #7c3aed22;
+  border-color: #7c3aed;
+  color: #c4b5fd;
+}
+
+/* ── Env vars ──────────────────────────────────────────── */
+.adp-env-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.adp-env-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #1e2744;
+}
+.adp-env-key { color: #a78bfa; min-width: 240px; font-size: 0.77rem; flex-shrink: 0; }
+.adp-env-val { color: #7dd3fc; word-break: break-all; font-size: 0.77rem; }
+
+/* ── Mock testing grid ───────────────────────────────────── */
+.adp-test-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.adp-test-block {
+  background: #0d1120;
+  border: 1px solid #1e2744;
+  border-radius: 10px;
+  padding: 1rem;
+}
+.adp-test-block h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  color: #e2e8f0;
+}
+.adp-test-block p {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin: 0 0 0.75rem;
+  line-height: 1.55;
+}
+
+/* ── Utility ─────────────────────────────────────────────── */
+.adp-label { font-size: 0.74rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.adp-hint  { font-size: 0.74rem; color: #475569; margin: 0.5rem 0 0; display: flex; align-items: center; gap: 0.3rem; }
+.adp-muted { color: #475569; font-size: 0.8rem; }
+.adp-ok    { color: #4ade80; }
+.adp-warn  { color: #fbbf24; }
+.adp-err   { color: #f87171; }
+
+.spin {
+  animation: adp-spin 0.9s linear infinite;
+  display: inline-block;
+}
+@keyframes adp-spin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .adp-grid { grid-template-columns: 1fr; }
+  .adp-card-wide { grid-column: 1; }
+  .adp-inputs { flex-direction: column; }
+  .adp-test-grid { grid-template-columns: 1fr; }
+}

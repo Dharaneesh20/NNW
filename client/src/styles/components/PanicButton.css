@@ -1,0 +1,552 @@
+/* ═══════════════════════════════════════════════════════════════
+   PanicButton — Full Panic Mode Overlay CSS
+   New classes: pb-* prefix
+   Legacy classes kept below for backward compat reference only
+═══════════════════════════════════════════════════════════════ */
+
+/* ── Floating SOS button ─────────────────────────────────────── */
+.pb-sos-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ef4444 0%, #b91c1c 100%);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 0 rgba(239,68,68,0.5),
+    0 8px 32px rgba(239,68,68,0.55);
+  transition: box-shadow 0.2s;
+}
+
+.pb-sos-btn:hover {
+  box-shadow:
+    0 0 0 0 rgba(239,68,68,0.6),
+    0 12px 40px rgba(239,68,68,0.7);
+}
+
+.pb-sos-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 3px solid rgba(239,68,68,0.8);
+  pointer-events: none;
+}
+
+/* ── Modal overlay backdrop ──────────────────────────────────── */
+.pb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background: rgba(0,0,0,0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* ── Confirmation modal card ─────────────────────────────────── */
+.pb-confirm-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.88);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 24px;
+  padding: 2rem 1.8rem 1.6rem;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+}
+
+.pb-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0,0,0,0.07);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6b7280;
+  transition: background 0.2s;
+}
+.pb-modal-close:hover { background: rgba(0,0,0,0.13); }
+
+.pb-modal-icon {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+  border: 2px solid #fca5a5;
+  display: flex; align-items: center; justify-content: center;
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.pb-modal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.4rem;
+}
+
+.pb-modal-desc {
+  font-size: 0.88rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin: 0 0 1.2rem;
+}
+
+/* type chips */
+.pb-type-row {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.pb-type-chip {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.55rem 0.4rem;
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.18s;
+  user-select: none;
+}
+.pb-type-chip input[type="radio"] { display: none; }
+.pb-type-chip.active {
+  border-color: #6366f1;
+  background: rgba(99,102,241,0.1);
+  color: #4f46e5;
+}
+
+.pb-triggers-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  background: rgba(248,250,252,0.8);
+  font-size: 0.85rem;
+  color: #374151;
+  resize: none;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 0.9rem;
+}
+.pb-triggers-input:focus { border-color: #6366f1; }
+
+.pb-location-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-bottom: 1.2rem;
+}
+
+.pb-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.pb-cancel-btn {
+  flex: 1;
+  padding: 0.72rem;
+  border-radius: 12px;
+  border: 1.5px solid #e5e7eb;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.pb-cancel-btn:hover { background: #f3f4f6; }
+
+.pb-confirm-btn {
+  flex: 2;
+  padding: 0.72rem;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(239,68,68,0.4);
+}
+.pb-confirm-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 22px rgba(239,68,68,0.55); }
+.pb-confirm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ═══════════════════════════════════════════════════════════════
+   PANIC ACTIVE — Full-screen calm-down overlay
+═══════════════════════════════════════════════════════════════ */
+.pb-panic-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Gradient patterned backdrop — deep blue / cyan / teal (iOS‑style) */
+.pb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  background:
+    /* top-right large cobalt blob */
+    radial-gradient(ellipse 75% 55% at 90% 5%,  rgba(29,78,216,0.85)   0%, transparent 60%),
+    /* top-left deep navy blob */
+    radial-gradient(ellipse 60% 50% at -5% 10%, rgba(13,27,115,0.9)    0%, transparent 55%),
+    /* centre-left teal/cyan accent */
+    radial-gradient(ellipse 45% 40% at 5%  65%, rgba(6,182,212,0.65)   0%, transparent 55%),
+    /* bottom-centre teal + green mix */
+    radial-gradient(ellipse 55% 45% at 45% 95%, rgba(5,150,105,0.45)   0%, transparent 55%),
+    /* bottom-right bright cyan blob */
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(14,116,144,0.7)   0%, transparent 55%),
+    /* mid bright blue highlight */
+    radial-gradient(ellipse 40% 35% at 60% 40%, rgba(59,130,246,0.4)   0%, transparent 55%),
+    /* pure black base */
+    #000;
+
+  animation: pb-backdrop-float 20s ease-in-out infinite alternate;
+}
+
+@keyframes pb-backdrop-float {
+  0%   { filter: brightness(1)    hue-rotate(0deg);  }
+  50%  { filter: brightness(1.06) hue-rotate(-8deg); }
+  100% { filter: brightness(1.1)  hue-rotate(12deg); }
+}
+
+/* ── "I'm okay now" close button ────────────────────────────── */
+.pb-close-screen {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 1600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 1.1rem;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.15);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.pb-close-screen:hover { background: rgba(255,255,255,0.25); }
+
+/* ── Caretaker notified banner ──────────────────────────────── */
+.pb-sent-banner {
+  position: relative;
+  z-index: 1600;
+  margin: 5rem auto 0;
+  max-width: 560px;
+  padding: 0.7rem 1.2rem;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.14);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #e0e7ff;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+/* ── Main scroll body ───────────────────────────────────────── */
+.pb-screen-body {
+  position: relative;
+  z-index: 1600;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+/* ── Section shared styles ──────────────────────────────────── */
+.pb-section-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin: 0 0 1.8rem;
+  letter-spacing: -0.01em;
+}
+
+.pb-section-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Breathing section ──────────────────────────────────────── */
+.pb-breathing-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 1.5rem;
+}
+
+.pb-breath-rings {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+/* Ring base */
+.pb-ring {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outermost ambient */
+.pb-ring-4 {
+  width: 240px; height: 240px;
+  border: 2px solid rgba(56,189,248,0.22);
+  background: rgba(14,116,144,0.07);
+}
+
+/* Ring 3 */
+.pb-ring-3 {
+  width: 185px; height: 185px;
+  border: 2px solid rgba(56,189,248,0.35);
+  background: rgba(14,116,144,0.12);
+}
+
+/* Ring 2 */
+.pb-ring-2 {
+  width: 140px; height: 140px;
+  border: 2.5px solid rgba(125,211,252,0.55);
+  background: rgba(14,116,144,0.2);
+}
+
+/* Core ring */
+.pb-ring-1 {
+  width: 100px; height: 100px;
+  border: 3px solid rgba(186,230,253,0.85);
+  background: rgba(3,105,161,0.45);
+  flex-direction: column;
+  gap: 4px;
+  box-shadow:
+    0 0 30px rgba(56,189,248,0.55),
+    inset 0 0 20px rgba(255,255,255,0.08);
+}
+
+.pb-breath-heart {
+  color: #fff;
+  opacity: 0.9;
+}
+
+.pb-breath-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.pb-breath-hint {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  margin: 0;
+}
+
+/* ── Spotify section ──────────────────────────────────────────*/
+.pb-spotify-section {
+  background: rgba(255,255,255,0.08);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 1.2rem;
+}
+
+.pb-playlist-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.pb-pl-tab {
+  padding: 0.38rem 0.85rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.65);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.pb-pl-tab.active {
+  background: rgba(3,105,161,0.6);
+  border-color: rgba(56,189,248,0.65);
+  color: #fff;
+}
+.pb-pl-tab:hover:not(.active) {
+  background: rgba(255,255,255,0.14);
+  color: #fff;
+}
+
+.pb-spotify-iframe {
+  width: 100%;
+  height: 160px;
+  border: none;
+  border-radius: 14px;
+  display: block;
+}
+
+/* ── Map section ────────────────────────────────────────────── */
+.pb-map-section {
+  background: rgba(255,255,255,0.08);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 1.2rem;
+}
+
+.pb-haven-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.2rem 0.65rem;
+  border-radius: 50px;
+  border: 1.5px solid;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pb-route-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0.2rem 0.65rem;
+  border-radius: 50px;
+  background: rgba(99,255,180,0.15);
+  border: 1px solid rgba(99,255,180,0.3);
+  color: #6ee7b7;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pb-finding {
+  color: rgba(255,255,255,0.4);
+  font-size: 0.78rem;
+  font-style: italic;
+  animation: pb-pulse-text 1.5s ease-in-out infinite;
+}
+
+@keyframes pb-pulse-text {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+.pb-map-wrapper {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.pb-map {
+  width: 100%;
+  height: 280px;
+  border-radius: 14px;
+  display: block;
+}
+
+.pb-map-overlay-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(30,27,75,0.7);
+  border-radius: 14px;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.85rem;
+}
+
+.pb-spinner {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(56,189,248,0.2);
+  border-top-color: #38bdf8;
+  animation: pb-spin 0.9s linear infinite;
+}
+
+@keyframes pb-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive tweaks ──────────────────────────────────────── */
+@media (max-width: 480px) {
+  .pb-sos-btn   { width: 64px; height: 64px; font-size: 0.57rem; }
+  .pb-breath-rings { width: 200px; height: 200px; }
+  .pb-ring-4    { width: 200px; height: 200px; }
+  .pb-ring-3    { width: 155px; height: 155px; }
+  .pb-ring-2    { width: 116px; height: 116px; }
+  .pb-ring-1    { width: 82px;  height: 82px; }
+  .pb-map       { height: 230px; }
+  .pb-confirm-modal { padding: 1.5rem 1.2rem 1.3rem; }
+}
+

@@ -1,0 +1,30 @@
+node_modules/
+
+# Environment files — never commit these
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test.local
+.env.production
+.env.production.local
+server/.env
+client/.env
+client/.env.local
+
+# GitHub Actions workflows (PAT lacks workflow scope)
+.github/workflows/
+
+dist/
+build/
+client/build/
+*.log
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+mongodb/
+.next/
+out/
+coverage/
